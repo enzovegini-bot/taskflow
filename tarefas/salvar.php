@@ -14,7 +14,6 @@ $d = [
     $_POST['status'] ?? 'Pendente'
 ];
 
-// Se existir ID, atualiza a tarefa
 if ($id) {
     $q = $pdo->prepare(
         'UPDATE tarefas
@@ -32,13 +31,11 @@ if ($id) {
     exit;
 }
 
-// Verifica os campos obrigatórios
 if ($d[0] === '' || $d[2] === '') {
     header('Location: form.php?erro=1');
     exit;
 }
 
-// Cadastra uma nova tarefa
 $q = $pdo->prepare(
     'INSERT INTO tarefas
     (titulo, descricao, responsavel, categoria, prazo, prioridade, status)
